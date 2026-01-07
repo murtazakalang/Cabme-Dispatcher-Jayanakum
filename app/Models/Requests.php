@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Requests extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable;
+    
+    protected $table = 'requete';
+    
+    public $timestamps = false;
+    
+    protected $fillable = [
+        'id_user_app',
+        'depart_name',
+        'destination_name',
+        'latitude_depart',
+        'longitude_depart',
+        'latitude_arrivee',
+        'longitude_arrivee',
+        'place',
+        'number_poeple',
+        'distance',
+        'distance_unit',
+        'duree',
+        'montant',
+        'tip_amount',
+        'trajet',
+        'statut',
+        'statut_paiement',
+        'id_conducteur',
+        'id_payment_method',
+        'creer',
+        'modifier',
+        'date_retour',
+        'heure_retour',
+        'statut_round',
+        'statut_course',
+        'id_conducteur_accepter',
+        'trip_objective',
+        'trip_category',
+        'age_children1',
+        'age_children2',
+        'age_children3',
+        'feel_safe',
+        'feel_safe_driver',
+        'car_driver_confirmed',
+        'discount',
+        'discount_type',
+        'admin_commission',
+        'admin_commission_type',
+        'total_children',
+        'vehicle_type_id',
+        'tax',
+        'otp',
+        'stops',
+        'otp_created',
+        'statut_paiement',
+        'booking_number',
+        'ride_type',
+        'dispatcher_id',
+        'driver_assign',
+    ];
+
+    protected $casts = [
+        'id' => 'string',
+    ];
+    
+    public function user()
+    {
+        return $this->belongsTo(UserApp::class, 'id_user_app');
+    }
+
+    public function driver()
+    {
+        return $this->belongsTo(Driver::class, 'id_conducteur');
+    }
+}
